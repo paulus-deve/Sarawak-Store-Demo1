@@ -1,0 +1,21 @@
+# Secrets and real configuration (never commit these)
+.env
+config/config.php
+
+# User uploads (keep the folder only)
+uploads/*
+!uploads/.gitkeep
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sarawak Crafts</title>
+    <link rel="stylesheet" href="styleloginregister.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <h2>Sarawak Crafts</h2>
+    <p>Login to your account</p>
+
+    <div id="error-box" class="error" style="display: none;"></div>
+
+    <form action="login_process.php" method="POST">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="register-link">
+        Admin <a href="admin_login.html">Here</a>
+    </div>
+
+    <div class="register-link">
+        Guest <a href="index.php">Here</a>
+    </div>
+
+    <div class="register-link">
+        Don't have an account? <a href="register.html">Register here</a>
+    </div>
+
+</div>
+
+<script>
+    (function() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('error') === '1') {
+            const errorBox = document.getElementById('error-box');
+            errorBox.textContent = 'Invalid email or password.';
+            errorBox.style.display = 'block';
+        }
+    })();
+</script>
+
+</body>
+</html>
